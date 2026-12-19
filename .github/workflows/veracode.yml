@@ -23,6 +23,11 @@ permissions:
 jobs:
   # This workflow contains a job to build and submit pipeline scan, you will need to customize the build process accordingly and make sure the artifact you build is used as the file input to the pipeline scan file parameter
   build-and-pipeline-scan:
+    if: >-
+      github.ref == 'refs/heads/Starlink-Satstat' &&
+      github.ref_protected &&
+      (github.event_name == 'push' || github.event_name == 'schedule')
+    environment: security-veracode
     # The type of runner that the job will run on
     permissions:
       contents: read # for actions/checkout to fetch code

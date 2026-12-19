@@ -18,12 +18,19 @@ on:
   schedule:
     - cron: '31 3 * * 2'
 
+permissions:
+  contents: read
+
 jobs:
   build:
+    if: >-
+      github.ref == 'refs/heads/Starlink-Satstat' &&
+      github.ref_protected &&
+      (github.event_name == 'push' || github.event_name == 'schedule')
+    environment: security-black-duck
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: write
       security-events: write
       actions: read
 
